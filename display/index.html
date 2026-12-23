@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homy · Menu Display</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Medium.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Semibold.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Bold.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.1.1/700.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.1.1/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-xiaowei@5.1.1/index.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261223-17" />
+</head>
+<body class="theme-espresso-dark">
+  <div id="homy-screen" class="screen">
+    <!-- 1. Brand Header (Left: Homy brand, Right: Wi-Fi & Password) -->
+    <header class="brand-header">
+      <div class="brand-wrap">
+        <span id="brand-title" class="brand-title">HOMY 後素</span>
+      </div>
+      <div class="header-wifi">
+        <div class="wifi-pill">
+          <span class="wifi-icon" aria-hidden="true">📶</span>
+          <span class="wifi-label">Wi-Fi</span>
+          <strong id="wifi-ssid" class="wifi-value">Homy</strong>
+        </div>
+        <div class="wifi-pill">
+          <span class="wifi-label">密码</span>
+          <strong id="wifi-password" class="wifi-value">homy8888</strong>
+        </div>
+        <span id="conn-dot" class="conn-dot" title="实时连接状态"></span>
+      </div>
+    </header>
+
+    <!-- 2. Top Triple-Slot Focal Hero Carousel (Left / Center / Right, 7s auto) -->
+    <section class="carousel-zone" aria-label="Featured">
+      <div id="carousel-pair" class="carousel-pair"></div>
+    </section>
+
+    <!-- 3. Bottom Balanced 4-Column Card Menu (Zero Scroll, Full Height) -->
+    <main class="menu-zone">
+      <div id="menu-columns" class="menu-columns"></div>
+    </main>
+  </div>
+
+  <script src="./app.js?v=20261223-17"></script>
+</body>
+</html>

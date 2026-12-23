@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "HomyCafe",
+  "version": "0.1.0",
+  "identifier": "top.mouran.shop.homycafe",
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "shortDescription": "Homy Cafe dual-window menu display and admin shell"
+  }
+}

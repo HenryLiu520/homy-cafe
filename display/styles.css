@@ -1,0 +1,792 @@
+:root {
+  /* Deep Espresso Dark Theme (high contrast, anti-glare) */
+  --bg: #15110f;
+  --card-bg: #201a17;
+  --card-border: rgba(245, 236, 224, 0.11);
+  --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --surface-2: #2c231e;
+  --text: #f7f1e8;
+  --muted: #b8a898;
+  --accent: #e09f50;
+  --accent-strong: #c97b36;
+  --accent-fg: #181310;
+  --price: #f0b363;
+  --dot: rgba(245, 236, 224, 0.22);
+  --sold: #d98254;
+  --hero-left-bg: linear-gradient(135deg, #2b1d16 0%, #3d281c 100%);
+  --hero-center-bg: linear-gradient(135deg, #2e2418 0%, #463522 100%);
+  --hero-right-bg: linear-gradient(135deg, #1d2928 0%, #2a3c39 100%);
+  --hero-text: #fbf6ef;
+  --hero-muted: #d4c4b4;
+  --hero-border: rgba(224, 159, 80, 0.28);
+  --feat-bg: linear-gradient(135deg, #2a211c 0%, #332720 100%);
+  --feat-bg-alt: linear-gradient(135deg, #242b29 0%, #2d3633 100%);
+  --feat-border: rgba(224, 159, 80, 0.34);
+  --feat-placeholder-bg: rgba(224, 159, 80, 0.12);
+  --feat-chip-bg: rgba(255, 255, 255, 0.1);
+  --divider-line: rgba(245, 236, 224, 0.16);
+  --menu-cols: 4;
+  --font-sans: "MiSans", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "MiSans", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-mono: "MiSans", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body.theme-oat-light {
+  /* Warm Boutique Oat Light Theme (high contrast on matte 27" monitors) */
+  --bg: #eae1d3;
+  --card-bg: #fffcf7;
+  --card-border: rgba(58, 40, 28, 0.12);
+  --card-shadow: 0 4px 16px rgba(46, 33, 24, 0.07);
+  --surface-2: #f2e9dc;
+  --text: #221914;
+  --muted: #6f5d50;
+  --accent: #9e4725;
+  --accent-strong: #87391a;
+  --accent-fg: #fffcf7;
+  --price: #9e4725;
+  --dot: rgba(58, 40, 28, 0.22);
+  --sold: #a85232;
+  /* Hero cards intentionally use rich dark espresso/terracotta contrast so they pop as focal points */
+  --hero-left-bg: linear-gradient(135deg, #332016 0%, #52301f 100%);
+  --hero-center-bg: linear-gradient(135deg, #422b1e 0%, #634029 100%);
+  --hero-right-bg: linear-gradient(135deg, #243330 0%, #344a45 100%);
+  --hero-text: #fffaf3;
+  --hero-muted: #dfd0c2;
+  --hero-border: rgba(158, 71, 37, 0.28);
+  /* Light warm featured cards inside category cards (no heavy dark block) */
+  --feat-bg: linear-gradient(135deg, #fbf4e9 0%, #f3e6d3 100%);
+  --feat-bg-alt: linear-gradient(135deg, #f3f5f1 0%, #e7ece5 100%);
+  --feat-border: rgba(158, 71, 37, 0.3);
+  --feat-placeholder-bg: #ebdcc8;
+  --feat-chip-bg: rgba(158, 71, 37, 0.09);
+  --divider-line: rgba(58, 40, 28, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 1. Brand Header (~5.4vh, Left: Homy, Right: Wi-Fi & Password, hairline bottom) */
+.brand-header {
+  flex: 0 0 clamp(46px, 5.4vh, 72px);
+  margin: 0 1.8vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--divider-line);
+}
+
+.header-wifi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75vw;
+}
+
+.brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45vw;
+}
+
+.brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65vw;
+  line-height: 1;
+  color: var(--text);
+}
+
+.brand-en {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(24px, 3.25vh, 46px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #2b1a12 0%, #7c3d1e 55%, #b26b37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 250, 243, 0.7));
+}
+
+body:not(.theme-oat-light) .brand-en {
+  background: linear-gradient(135deg, #fff5e6 0%, #e7b575 60%, #c98643 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: none;
+}
+
+.brand-sep {
+  width: 1.5px;
+  height: clamp(18px, 2.5vh, 34px);
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  opacity: 0.65;
+  display: inline-block;
+}
+
+.brand-zh {
+  font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", serif;
+  font-size: clamp(28px, 3.95vh, 56px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  transform: translateY(-1px);
+  text-shadow: 0 2px 6px rgba(58, 36, 22, 0.08);
+}
+
+.brand-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(18px, 2.2vh, 28px);
+  height: clamp(18px, 2.2vh, 28px);
+  border-radius: 4px;
+  background: #a33a24;
+  color: #fff8f0;
+  font-family: "Ma Shan Zheng", "Kaiti SC", serif;
+  font-size: clamp(11px, 1.35vh, 18px);
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 240, 0.45);
+  margin-left: -0.15vw;
+  transform: rotate(-4deg);
+}
+
+/* 2. Top Triple-Slot Focal Hero Carousel (strictly locked height so tall photos never stretch) */
+.carousel-zone {
+  flex: 0 0 clamp(118px, 14.8vh, 190px);
+  height: clamp(118px, 14.8vh, 190px);
+  padding: 0.85vh 1.8vw 0.95vh;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.carousel-pair {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1.05vw;
+  min-height: 0;
+}
+
+.slide-card {
+  display: grid;
+  grid-template-columns: 36% 64%;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--hero-left-bg);
+  color: var(--hero-text);
+  border: 1px solid var(--hero-border);
+  box-shadow: var(--card-shadow);
+  animation: fadeIn 0.55s ease-out;
+}
+
+.slide-card.slot-center {
+  background: var(--hero-center-bg);
+}
+
+.slide-card.slot-right {
+  background: var(--hero-right-bg);
+}
+
+.slide-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.slide-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4vh;
+  background: radial-gradient(circle at 30% 30%, rgba(224, 159, 80, 0.22), rgba(0, 0, 0, 0.28));
+  color: #f4d6a8;
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 2.2vh, 30px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.slide-photo-hint {
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 1.1vh, 14px);
+  letter-spacing: 0.16em;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
+.slide-body {
+  padding: 1vh 1.15vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55vh;
+  min-width: 0;
+}
+
+.slide-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: clamp(10px, 1.25vh, 16px);
+  font-weight: 700;
+  padding: 0.25vh 0.65vw;
+  border-radius: 999px;
+  background: #e09f50;
+  color: #1b130e;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.slide-card.slot-center .slide-tag {
+  background: #f3d29b;
+  color: #2b1a0e;
+}
+
+.slide-card.slot-right .slide-tag {
+  background: #f5efe6;
+  color: #1e2d2a;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.25vh, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--hero-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slide-subtitle {
+  font-size: clamp(11px, 1.4vh, 18px);
+  color: var(--hero-muted);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3. Bottom Balanced 4-Column Card Menu (Full height to clean bottom margin) */
+.menu-zone {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.15vh 1.8vw 1.5vh;
+}
+
+.menu-columns {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--menu-cols), minmax(0, 1fr));
+  gap: 1.05vw;
+  align-items: stretch;
+}
+
+.menu-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95vh;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cat-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 13px;
+  box-shadow: var(--card-shadow);
+  padding: 0.9vh 1vw 0.95vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55vh;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cat-watermark {
+  position: absolute;
+  right: 2.2vw;
+  bottom: 0.2vh;
+  width: clamp(112px, 14vh, 188px);
+  height: clamp(112px, 14vh, 188px);
+  color: var(--accent);
+  opacity: 0.095;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cat-header,
+.cat-featured-list,
+.item-list {
+  position: relative;
+  z-index: 1;
+}
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.42vw;
+  padding: 0.15vh 0 0.5vh 0.58vw;
+  border-bottom: 1.5px solid var(--card-border);
+  position: relative;
+}
+
+.cat-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15vh;
+  bottom: 0.5vh;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.cat-emoji {
+  font-size: clamp(17px, 2.2vh, 28px);
+  line-height: 1;
+}
+
+/* Per-category Static Featured Hero Cards (light warm style, zero scroll) */
+.cat-featured-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55vh;
+  margin: 0.1vh 0 0.2vh;
+}
+
+.cat-hero-card {
+  display: grid;
+  grid-template-columns: 32% 68%;
+  grid-template-rows: minmax(0, 1fr);
+  height: clamp(72px, 8.6vh, 114px);
+  flex: 0 0 auto;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--feat-bg);
+  color: var(--text);
+  border: 1.5px solid var(--feat-border);
+  box-shadow: 0 2px 10px rgba(46, 33, 24, 0.06);
+}
+
+.cat-hero-card.alt {
+  background: var(--feat-bg-alt);
+}
+
+.cat-hero-card.is-sold-out {
+  opacity: 0.52;
+}
+
+.cat-hero-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--feat-placeholder-bg);
+}
+
+.cat-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cat-hero-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--feat-placeholder-bg);
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.85vh, 24px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.cat-hero-body {
+  padding: 0.55vh 0.75vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.28vh;
+  min-width: 0;
+}
+
+.cat-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4vw;
+}
+
+.cat-hero-tag {
+  display: inline-block;
+  font-size: clamp(9px, 1.05vh, 13px);
+  font-weight: 700;
+  padding: 0.14vh 0.48vw;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  line-height: 1.2;
+}
+
+.cat-hero-card.alt .cat-hero-tag {
+  background: var(--accent-strong);
+  color: var(--accent-fg);
+}
+
+.cat-hero-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 2.0vh, 27px);
+  font-weight: 700;
+  color: var(--price);
+  line-height: 1;
+}
+
+.cat-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.0vh, 27px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-hero-sub {
+  font-size: clamp(10px, 1.18vh, 15px);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-hero-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2vh 0.35vw;
+  margin-top: 0.08vh;
+}
+
+.cat-hero-vchip {
+  font-size: clamp(9px, 1.05vh, 14px);
+  padding: 0.1vh 0.38vw;
+  border-radius: 5px;
+  background: var(--feat-chip-bg);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cat-hero-vchip strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--price);
+}
+
+.cat-hero-vchip.is-sold-out {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.cat-title {
+  font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", var(--font-display);
+  font-size: clamp(24px, 3.1vh, 42px);
+  font-weight: 400;
+  color: var(--accent-strong);
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+
+body:not(.theme-oat-light) .cat-title {
+  color: var(--accent);
+}
+
+.cat-badge {
+  margin-left: auto;
+  font-size: clamp(10px, 1.15vh, 15px);
+  font-weight: 700;
+  padding: 0.15vh 0.45vw;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45vh;
+  flex: 1 1 auto;
+  justify-content: space-between;
+  padding-top: 0.2vh;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.56vw;
+  min-width: 0;
+}
+
+.item-row.is-sold-out {
+  opacity: 0.4;
+}
+
+.item-thumb {
+  width: clamp(27px, 2.95vh, 41px);
+  height: clamp(27px, 2.95vh, 41px);
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--card-border);
+  background: var(--surface-2);
+}
+
+.item-thumb-slot {
+  width: clamp(27px, 2.95vh, 41px);
+  height: clamp(27px, 2.95vh, 41px);
+  border-radius: 7px;
+  flex-shrink: 0;
+  border: 1px dashed var(--card-border);
+  background: var(--surface-2);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: clamp(12px, 1.45vh, 19px);
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-line {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: clamp(15px, 1.85vh, 25px);
+  font-weight: 520;
+  letter-spacing: 0.015em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-row.is-sold-out .item-name {
+  text-decoration: line-through;
+}
+
+.item-badge {
+  margin-left: 0.35vw;
+  font-size: clamp(10px, 1.1vh, 14px);
+  font-weight: 700;
+  padding: 0.1vh 0.38vw;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  flex-shrink: 0;
+  line-height: 1.25;
+}
+
+.item-sold-tag {
+  margin-left: 0.35vw;
+  font-size: clamp(10px, 1.1vh, 14px);
+  font-weight: 700;
+  padding: 0.08vh 0.35vw;
+  border-radius: 4px;
+  border: 1px solid var(--sold);
+  color: var(--sold);
+  flex-shrink: 0;
+}
+
+.dot-leader {
+  flex: 1 1 auto;
+  min-width: 10px;
+  margin: 0 7px 3px;
+  border-bottom: 1.5px dotted var(--dot);
+}
+
+.item-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 1.95vh, 26px);
+  font-weight: 630;
+  color: var(--price);
+  flex-shrink: 0;
+}
+
+.item-unit {
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 1.15vh, 15px);
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 1px;
+}
+
+.variant-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25vh 0.65vw;
+  margin-top: 0.25vh;
+  font-size: clamp(11px, 1.28vh, 17px);
+  color: var(--muted);
+}
+
+.variant-chip {
+  white-space: nowrap;
+  background: var(--surface-2);
+  padding: 0.1vh 0.45vw;
+  border-radius: 6px;
+}
+
+.variant-chip strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--price);
+  font-weight: 700;
+}
+
+.variant-chip.is-sold-out {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.variant-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22vh;
+  margin-top: 0.28vh;
+  padding-left: 1.15vw;
+}
+
+.variant-subitem {
+  display: flex;
+  align-items: center;
+  gap: 0.35vw;
+  font-size: clamp(13px, 1.48vh, 20px);
+  font-weight: 380;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.variant-bullet {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.variant-subitem.is-sold-out {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* Header Wi-Fi Pills */
+.wifi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42vw;
+  padding: 0.42vh 0.9vw;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 8px rgba(46, 33, 24, 0.05);
+  font-size: clamp(13px, 1.55vh, 20px);
+}
+
+.wifi-icon {
+  font-size: clamp(12px, 1.45vh, 19px);
+}
+
+.wifi-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.wifi-value {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.conn-dot {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(68, 178, 114, 0.45);
+}
+
+.conn-dot.offline {
+  background: rgba(217, 119, 6, 0.8);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,39 @@
+services:
+  backend:
+    build: .
+    container_name: homy-cafe-backend
+    restart: unless-stopped
+    ports:
+      - "${HOMY_BACKEND_BIND:-127.0.0.1:8000}:8000"
+    environment:
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+      - MENU_HOST=${MENU_HOST:-menu.local}
+      - MANAGE_HOST=${MANAGE_HOST:-manage.local}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-homyadmin}
+      - HOMY_API_KEY=${HOMY_API_KEY:-homy-dev-key-change-me}
+      - SESSION_SECRET=${SESSION_SECRET:-change-this-secret-in-production}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-https://api.deepseek.com/v1}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-chat}
+    volumes:
+      - ${HOMY_DATA_VOLUME:-./data}:/app/data
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  proxy:
+    image: nginx:alpine
+    container_name: homy-cafe-proxy
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${HOMY_PROXY_PORT:-8088}:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    mem_limit: 64m

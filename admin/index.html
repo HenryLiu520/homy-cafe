@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOMY 後素 · 后台管理</title>
+  <link rel="stylesheet" href="./styles.css?v=20261223-16" />
+</head>
+<body>
+  <!-- Login Gate -->
+  <div id="login-view" class="login-backdrop">
+    <div class="login-card">
+      <div class="brand-mark">HOMY 後素</div>
+      <p class="muted small" style="margin:6px 0 18px;">门店数字菜单与 AI 店长后台（密码或 API Key 登录）</p>
+      <form id="login-form" class="stack">
+        <label class="field">
+          <span>管理密码</span>
+          <input id="login-password" type="password" placeholder="请输入管理密码" autocomplete="current-password" />
+        </label>
+        <div class="divider">或使用 API Key</div>
+        <label class="field">
+          <span>API Key（选填）</span>
+          <input id="login-apikey" type="password" placeholder="homy-dev-key-..." />
+        </label>
+        <button type="submit" class="btn primary full">进入后台</button>
+        <div id="login-error" class="error-text"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Fixed-Sidebar Admin Shell -->
+  <div id="app-view" class="shell hidden">
+    <!-- Left Stationary Sidebar (Independent of Right Scroll) -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div>
+          <div class="brand-mark">HOMY 後素</div>
+          <div class="small muted">门店运营后台</div>
+        </div>
+        <span class="badge-pill">Admin</span>
+      </div>
+
+      <nav class="nav" aria-label="后台导航">
+        <div class="nav-group-label">智能运营</div>
+        <button class="nav-btn active" data-tab="ai">
+          <span class="nav-left"><span class="nav-ico">✨</span><span>AI 店长助手</span></span>
+          <span class="nav-pill ai-pill">DeepSeek</span>
+        </button>
+
+        <div class="nav-group-label">菜单与展示</div>
+        <button class="nav-btn" data-tab="products">
+          <span class="nav-left"><span class="nav-ico">☕</span><span>菜品与套餐</span></span>
+          <span class="nav-count" id="nav-cnt-products">-</span>
+        </button>
+        <button class="nav-btn" data-tab="categories">
+          <span class="nav-left"><span class="nav-ico">🗂️</span><span>分类与大格</span></span>
+          <span class="nav-count" id="nav-cnt-categories">-</span>
+        </button>
+        <button class="nav-btn" data-tab="slides">
+          <span class="nav-left"><span class="nav-ico">🖼️</span><span>顶部三滚屏</span></span>
+          <span class="nav-count" id="nav-cnt-slides">-</span>
+        </button>
+        <button class="nav-btn" data-tab="media">
+          <span class="nav-left"><span class="nav-ico">📷</span><span>照片媒体库</span></span>
+          <span class="nav-count" id="nav-cnt-media">-</span>
+        </button>
+
+        <div class="nav-group-label">门店设置</div>
+        <button class="nav-btn" data-tab="screen">
+          <span class="nav-left"><span class="nav-ico">📺</span><span>屏幕与 Wi-Fi</span></span>
+        </button>
+        <button class="nav-btn" data-tab="system">
+          <span class="nav-left"><span class="nav-ico">🔑</span><span>接口与日志</span></span>
+        </button>
+      </nav>
+
+      <!-- Compact Real-Time Live Display Mini-Screen -->
+      <div class="mini-preview-card">
+        <div class="mini-preview-head">
+          <span class="mini-live-label"><span class="live-dot"></span>大屏实时预览</span>
+          <div class="mini-preview-actions">
+            <button id="btn-preview-refresh" type="button" class="mini-icon-btn" title="刷新预览">↻</button>
+            <button id="btn-preview-expand" type="button" class="mini-icon-btn" title="放大查看">⤢</button>
+          </div>
+        </div>
+        <div id="mini-preview-stage" class="mini-preview-stage" title="点击放大查看 27 寸大屏实时预览">
+          <iframe id="mini-preview-iframe" src="/display/" tabindex="-1" aria-label="27寸菜单大屏实时预览"></iframe>
+          <div class="mini-preview-mask"><span>点击放大预览</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-links">
+          <a href="/display/" target="_blank" class="link-btn">新窗口大屏 ↗</a>
+          <a href="/docs" target="_blank" class="link-btn">API 文档 ↗</a>
+        </div>
+        <button id="btn-logout" class="btn ghost sm full">退出登录</button>
+      </div>
+    </aside>
+
+    <!-- Right Independent Workspace -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <h1 id="page-title">✨ AI 店长助手</h1>
+          <div id="page-subtitle" class="muted small">像平时聊天一样下达指令，修改实时同步 27 寸大屏</div>
+        </div>
+        <div class="topbar-actions">
+          <div id="topbar-stats" class="topbar-stats"></div>
+          <span id="toast" class="toast"></span>
+          <button id="btn-daily-reset" class="btn secondary sm">每日状态刷新</button>
+        </div>
+      </header>
+
+      <div id="content-scroll" class="content-scroll">
+        <section id="tab-ai" class="tab-panel tab-panel-fill"></section>
+        <section id="tab-products" class="tab-panel hidden"></section>
+        <section id="tab-categories" class="tab-panel hidden"></section>
+        <section id="tab-slides" class="tab-panel hidden"></section>
+        <section id="tab-media" class="tab-panel hidden"></section>
+        <section id="tab-screen" class="tab-panel hidden"></section>
+        <section id="tab-system" class="tab-panel hidden"></section>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+
+  <script type="module" src="./app.js?v=20261223-16"></script>
+</body>
+</html>

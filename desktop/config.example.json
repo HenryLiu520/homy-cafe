@@ -1,0 +1,8 @@
+{
+  "menuUrl": "http://127.0.0.1:8000/display/",
+  "manageUrl": "http://127.0.0.1:8000/admin/",
+  "openDisplayOnStart": true,
+  "openAdminOnStart": true,
+  "displayMonitorIndex": 1,
+  "displayFullscreen": true
+}
